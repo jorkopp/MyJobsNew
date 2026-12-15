@@ -1,0 +1,30 @@
+{
+  "name": "myjobs-server",
+  "version": "1.0.0",
+  "description": "MyJobs API — Express, Postgres, JWT",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.1190.0",
+    "@aws-sdk/client-lambda": "^3.1190.0",
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "express-validator": "^7.2.1",
+    "firebase-admin": "^13.8.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mammoth": "^1.13.1",
+    "serverless-http": "^4.0.0",
+    "unpdf": "^3.1.0"
+  }
+}

@@ -1,0 +1,73 @@
+@startuml MyJobs-Domain
+title MyJobs — Data Model
+
+skinparam classAttributeIconSize 0
+hide circle
+
+class User {
+  +id : uuid
+  +email : String <<unique, lowercase>>
+  -passwordHash : String
+  +authProvider : "password" | "google"
+  +profile : Profile
+  +createdAt : Date
+  +updatedAt : Date
+}
+
+class Profile <<jsonb>> {
+  +resumeText : String
+  +workTypes : ("remote" | "hybrid" | "onsite")[]
+  +industries : String[]
+  +country : String
+  +city : String
+  +relocate : "no" | "country" | "anywhere"
+  +theme : "system" | "light" | "dark"
+}
+
+class Application {
+  +id : uuid
+  +user_id : uuid <<ref User>>
+  +externalJobId : String
+  +source : String
+  +title : String
+  +company : String
+  +jobUrl : String
+  +category : String
+  +status : ApplicationStatus
+  +createdAt : Date
+  +updatedAt : Date
+  --
+  unique(user, externalJobId)
+}
+
+enum ApplicationStatus {
+  interested
+  applied
+  interviewed
+  second_round
+  follow_up
+  offer
+  rejected
+  archived
+}
+
+class Job {
+  +id : String
+  +source : String
+  +title : String
+  +company : String
+  +url : String
+  +category : String
+  +location : String
+  +skills : String[]
+  +work_type : String
+  +countries : String[]
+  +industries : String[]
+  +embedding : vector(1024)
+}
+
+User "1" *-- "1" Profile
+User "1" o-- "many" Application : owns
+Application ..> ApplicationStatus
+Application ..> Job : external_job_id
+@enduml

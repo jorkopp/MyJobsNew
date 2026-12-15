@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-15T04:18:44.826Z",
+  "region": "us-east-1",
+  "runs": 5,
+  "requestsPerArm": 120,
+  "warmup": 12,
+  "database": {
+    "jobs": 20012,
+    "total_size": "267 MB",
+    "index_size": "156 MB",
+    "pgvector": "0.8.1",
+    "postgres": "17.9"
+  },
+  "plans": {
+    "exact": {
+      "plan": [
+        "Limit  (cost=1347.66..1347.69 rows=10 width=191)",
+        "  ->  Sort  (cost=1347.66..1397.69 rows=20012 width=191)",
+        "        Sort Key: ((embedding <=> '[-0.020832185,0.043887217,0.06240057,-0.0027329938,0.050715514,0.008441665,-0.0004037",
+        "        ->  Seq Scan on jobs  (cost=0.00..915.21 rows=20012 width=191)"
+      ]
+    },
+    "hnsw": {
+      "plan": [
+        "Limit  (cost=569.38..610.48 rows=10 width=191)",
+        "  ->  Index Scan using jobs_embedding_idx on jobs  (cost=569.38..82812.30 rows=20012 width=191)",
+        "        Order By: (embedding <=> '[-0.020832185,0.043887217,0.06240057,-0.0027329938,0.050715514,0.008441665,-0.00040373"
+      ]
+    }
+  }
+}

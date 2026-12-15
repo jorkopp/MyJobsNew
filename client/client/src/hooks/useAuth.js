@@ -1,0 +1,9 @@
+// Gives any component the signed-in user and sign-in functions.
+import { useContext } from 'react'
+import { AuthContext } from '../context/authContext'
+
+export function useAuth() {
+  const ctx = useContext(AuthContext)
+  if (!ctx) throw new Error('useAuth must be used within AuthProvider')
+  return ctx
+}

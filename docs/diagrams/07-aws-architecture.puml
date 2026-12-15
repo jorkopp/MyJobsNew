@@ -1,0 +1,36 @@
+@startuml MyJobs-AWS
+title MyJobs on AWS
+skinparam shadowing false
+skinparam componentStyle rectangle
+left to right direction
+
+actor "Job seeker" as User
+node "Student laptop" as Laptop {
+  [loadJobs.js] as Load
+  [run.js] as Bench
+}
+
+cloud "AWS (us-east-1)" {
+  [CloudFront\nmyjobs.live] as Cdn
+  [Lambda: myjobs-api\nExpress + React build] as Api
+  [Amazon Bedrock\nTitan Text Embeddings V2] as Bedrock
+  package "VPC, no internet gateway or NAT" {
+    [Lambda: myjobs-db] as DbFn
+    database "RDS PostgreSQL 17\npgvector (db.t4g.micro)\nusers, saved jobs, job posts" as Rds
+  }
+}
+
+cloud "Job sites\n(Himalayas, Arbeitnow, Jobicy,\nRemote OK, Remotive)" as Sites
+cloud "Firebase Auth" as Firebase
+
+User --> Cdn : HTTPS
+Cdn --> Api : function URL
+Bench --> Api : timed requests
+Api --> Bedrock : 1. embed resume
+Api --> DbFn : 2. all database work
+DbFn --> Rds : 3. SQL and cosine search
+Api --> Firebase
+Load --> Sites : get posts
+Load --> Bedrock : embed posts
+Load --> DbFn : save posts
+@enduml

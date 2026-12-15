@@ -1,0 +1,83 @@
+/* Colors, fonts and basic styles for the whole site. */
+:root {
+  /* light-dark(light value, dark value) follows color-scheme */
+  --text: light-dark(#4b5563, #9ca3af);
+  --text-h: light-dark(#111827, #f3f4f6);
+  --bg: light-dark(#ffffff, #16171d);
+  --border: light-dark(#d8dce3, #2e303a);
+  --accent: light-dark(#2563eb, #60a5fa);
+  --accent-bg: light-dark(rgba(37, 99, 235, 0.08), rgba(96, 165, 250, 0.15));
+  --accent-border: light-dark(rgba(37, 99, 235, 0.4), rgba(96, 165, 250, 0.5));
+  --chip: light-dark(#eef2f8, #2a2d3a);
+  --chip-border: light-dark(#b9c3d3, #565c70);
+  --error: light-dark(#c81e1e, #f87171);
+  --success: light-dark(#15803d, #4ade80);
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: left;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1,
+h2 {
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}

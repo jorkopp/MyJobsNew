@@ -1,0 +1,8 @@
+.DS_Store
+.env
+node_modules/
+dist/
+build/
+*.log
+experiment/.venv/
+docs/diagrams/plantuml.jar
